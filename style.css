@@ -1,0 +1,361 @@
+:root {
+  color-scheme: light;
+  --latar: #eef1f5;
+  --teks: #1f2937;
+  --teks-redup: #6b7280;
+  --garis: #d1d5db;
+  --abu-muda: #f3f4f6;
+  --biru: #1d4fc4;       /* warna utama, juga untuk garis rekursif */
+  --abu-grafik: #8b939e; /* garis iteratif */
+}
+
+/* ---------- Dasar ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font: 15px/1.5 Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+  margin: 0 0 10px;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+.wadah {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Navbar dan tab ---------- */
+
+.navbar {
+  background: var(--biru);
+  color: #fff;
+}
+
+.navbar .wadah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.navbar h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.navbar small {
+  opacity: 0.85;
+}
+
+.tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.tab button {
+  border: 1px solid var(--garis);
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.tab button[aria-selected=true] {
+  background: var(--biru);
+  border-color: var(--biru);
+  color: #fff;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* ---------- Kotak konten ---------- */
+
+.kotak {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.kotak h2 {
+  font-size: 17px;
+}
+
+.kotak h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.dua-kolom {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .dua-kolom {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.form label,
+.label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.form input[type=text],
+.form input[type=number],
+.form select {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.pilihan {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pilihan label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tombol-kecil {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.tombol-kecil button {
+  border: 1px solid var(--garis);
+  background: var(--abu-muda);
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tombol-kecil button.aktif {
+  background: var(--teks);
+  color: var(--latar);
+}
+
+.tombol-utama {
+  padding: 9px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--biru);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tombol-utama:hover {
+  background: #173f9e;
+}
+
+.tombol-utama:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.keterangan {
+  font-size: 13px;
+  color: var(--teks-redup);
+  margin: 4px 0 0;
+}
+
+.progres {
+  height: 6px;
+  background: var(--abu-muda);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progres i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--biru);
+}
+
+/* ---------- Tabel ---------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  padding: 6px 10px;
+  border: 1px solid var(--garis);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--abu-muda);
+}
+
+th.angka, td.angka {
+  text-align: right;
+}
+
+tr.cocok td {
+  background: #dbe6fb;
+  font-weight: bold;
+}
+
+.gulir {
+  overflow-x: auto;
+}
+
+.kosong {
+  color: var(--teks-redup);
+  text-align: center;
+  padding: 20px;
+}
+
+/* ---------- Grafik ---------- */
+
+.grafik {
+  position: relative;
+  min-height: 340px;
+}
+
+.grafik > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.legenda {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.legenda b {
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.legenda .garis-iteratif {
+  background: var(--abu-grafik);
+}
+
+.legenda .garis-rekursif {
+  background: var(--biru);
+}
+
+.legenda .garis-teori {
+  color: var(--teks-redup);
+}
+
+.legenda label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.ringkasan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ringkasan div {
+  background: var(--abu-muda);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.ringkasan span {
+  display: block;
+  font-size: 12px;
+  color: var(--teks-redup);
+}
+
+.ringkasan strong {
+  font-size: 17px;
+}
+
+/* ---------- Hasil pencarian ---------- */
+
+.status-cari {
+  font-size: 17px;
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+
+.gagal {
+  color: #b91c1c;
+}
+
+.detail-cari {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+footer {
+  color: var(--teks-redup);
+  font-size: 13px;
+  text-align: center;
+  padding: 10px 0 24px;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Perbandingan running time binary search iteratif dan rekursif pada data nilai siswa.">
+  <title>Binary Search Nilai Siswa</title>
+
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="wadah">
+      <h1>Binary Search Iteratif vs Rekursif</h1>
+      <small>Tugas Besar Analisis Kompleksitas Algoritma</small>
+    </div>
+  </div>
+
+  <div class="wadah">
+    <nav class="tab" role="tablist">
+      <button role="tab" aria-selected="true" data-panel="panel-uji">Uji Running Time</button>
+      <button role="tab" aria-selected="false" data-panel="panel-cari">Cari Siswa</button>
+      <button role="tab" aria-selected="false" data-panel="panel-data">Data Terurut</button>
+    </nav>
+
+    <!-- Tab 1: uji running time -->
+    <section class="panel" id="panel-uji" role="tabpanel">
+      <div class="dua-kolom">
+        <div class="kotak">
+          <h2>Pengaturan</h2>
+          <form class="form" id="form-uji">
+            <div>
+              <span class="label">Algoritma</span>
+              <div class="pilihan">
+                <label><input type="checkbox" id="pakai-iteratif" checked> Iteratif</label>
+                <label><input type="checkbox" id="pakai-rekursif" checked> Rekursif</label>
+              </div>
+            </div>
+
+            <div>
+              <label for="daftar-n">Input size (n)</label>
+              <input type="text" id="daftar-n" inputmode="numeric" value="1,10,20,50,100,200,500,1000,2000,5000,10000">
+              <div class="tombol-kecil">
+                <button type="button" data-ukuran="1,10,20,50,100,200,500,1000,2000,5000,10000">1 - 10.000</button>
+                <button type="button" data-ukuran="10,100,1000,10000,100000,1000000">10 - 1 juta</button>
+                <button type="button" data-ukuran="1000">1.000</button>
+              </div>
+              <p class="keterangan">Pisahkan dengan koma. Maks 1.000.000. Jika n &gt; 1.000, data diulang (resampling).
+              </p>
+            </div>
+
+            <div>
+              <label for="skenario">Skenario</label>
+              <select id="skenario">
+                <option value="best">Best case – target di elemen tengah</option>
+                <option value="average">Average case – target acak yang ada</option>
+                <option value="worst" selected>Worst case – target tidak ada</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="waktu-minimum">Waktu ukur minimum per titik (ms)</label>
+              <input type="number" id="waktu-minimum" value="20" min="5" max="500">
+            </div>
+
+            <button class="tombol-utama" id="tombol-jalankan" type="submit">Jalankan</button>
+
+            <div>
+              <div class="progres"><i id="isi-progres"></i></div>
+              <p class="keterangan" id="status-uji">Siap.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="kotak">
+          <h2 id="judul-grafik">Grafik Running Time</h2>
+          <div class="legenda">
+            <span><b class="garis-iteratif"></b>Iteratif</span>
+            <span><b class="garis-rekursif"></b>Rekursif</span>
+            <span class="garis-teori">--- ⌊log₂n⌋+1 (sumbu kanan)</span>
+            <label><input type="checkbox" id="skala-log" checked> skala log</label>
+          </div>
+          <div class="grafik">
+            <svg id="grafik" role="img" aria-label="Grafik running time"></svg>
+          </div>
+          <div class="ringkasan" id="ringkasan"></div>
+        </div>
+      </div>
+
+      <div class="kotak">
+        <h2>Tabel Perbandingan</h2>
+        <div class="gulir">
+          <table>
+            <thead>
+              <tr>
+                <th class="angka">n</th>
+                <th class="angka">Langkah (rata-rata)</th>
+                <th class="angka">⌊log₂n⌋+1</th>
+                <th class="angka">Iteratif (ns)</th>
+                <th class="angka">Rekursif (ns)</th>
+                <th class="angka">Rekursif / Iteratif</th>
+              </tr>
+            </thead>
+            <tbody id="isi-tabel-uji">
+              <tr>
+                <td colspan="6" class="kosong">Belum ada data. Klik "Jalankan".</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="keterangan">Waktu = rata-rata per satu kali pencarian, diukur di browser ini.</p>
+      </div>
+    </section>
+
+    <!-- Tab 2: cari siswa -->
+    <section class="panel" id="panel-cari" role="tabpanel" hidden>
+      <div class="dua-kolom">
+        <div class="kotak">
+          <h2>Cari Siswa</h2>
+          <form class="form" id="form-cari">
+            <div>
+              <label for="cari-n">Input size (n)</label>
+              <input type="number" id="cari-n" value="1000" min="1" max="1000000">
+            </div>
+
+            <div>
+              <label for="cari-nilai">Nilai akhir</label>
+              <input type="number" id="cari-nilai" value="78" step="0.01">
+              <p class="keterangan">Contoh: 78, 69.67, 82.33. Coba juga 50.5 (tidak ada).</p>
+            </div>
+
+            <div>
+              <span class="label">Algoritma</span>
+              <div class="pilihan">
+                <label><input type="radio" name="algoritma-cari" value="iteratif" checked> Iteratif</label>
+                <label><input type="radio" name="algoritma-cari" value="rekursif"> Rekursif</label>
+              </div>
+            </div>
+
+            <button class="tombol-utama" type="submit">Cari</button>
+          </form>
+        </div>
+
+        <div class="kotak" id="hasil-cari">
+          <p class="kosong">Masukkan nilai akhir lalu klik "Cari".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: data terurut -->
+    <section class="panel" id="panel-data" role="tabpanel" hidden>
+      <div class="kotak">
+        <h2>Data Siswa (terurut berdasarkan nilai akhir)</h2>
+        <p class="keterangan" style="margin-bottom: 10px">
+          Nilai akhir = rata-rata math, reading, writing. Sumber: Students Performance in Exams (Kaggle).
+        </p>
+        <div class="gulir">
+          <table id="tabel-data"></table>
+        </div>
+        <div class="tombol-kecil" id="nomor-halaman" style="margin-top: 10px"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div>Muhammad Ariq Alkosstra (103012500030)</div>
+    <div>Javier Rayhan Aqila (103012500089)</div>
+    <div>Dimas Muhamad Faiz (103012530046)</div>
+  </footer>
+
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
